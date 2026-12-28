@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>phosphor</title>
+  <meta name="description" content="an open-source, lightweight & zero-backend byok web client for llm apis." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://salfishlte.github.io/phosphor/" />
+  <meta property="og:title" content="phosphor" />
+  <meta property="og:description" content="an open-source, lightweight & zero-backend byok web client for llm apis." />
+  <meta property="og:image" content="https://salfishlte.github.io/phosphor/images/favicon.svg" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="phosphor" />
+  <meta name="twitter:description" content="an open-source, lightweight & zero-backend byok web client for llm apis." />
+  <meta name="twitter:image" content="https://salfishlte.github.io/phosphor/images/favicon.svg" />
+
+  <link rel="icon" type="image/png" href="images/favicon.svg" />
+  <link rel="stylesheet" href="vendor/github-dark.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <span class="brand">phosphor</span>
+        <button class="icon-btn" id="toggleSidebarBtn" type="button" title="collapse sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+          </svg>
+        </button>
+      </div>
+
+      <button class="nav-btn" id="newChatBtn" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+        </svg>
+        <span>new chat</span>
+      </button>
+
+      <div class="sidebar-section-label">chats</div>
+      <nav class="chat-list" id="chatList"></nav>
+
+      <div class="nav-actions">
+        <button class="nav-btn" id="openSettingsBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>settings</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-area welcome-mode" id="mainArea">
+      <header class="topbar">
+        <div class="row">
+          <button class="icon-btn open-sidebar-btn" id="openSidebarBtn" type="button" title="expand sidebar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <line x1="9" y1="3" x2="9" y2="21"></line>
+            </svg>
+          </button>
+          <span class="chat-title" id="chatTitleDisplay"></span>
+        </div>
+      </header>
+
+      <section class="messages-viewport" id="messagesViewport">
+        <div class="messages-container" id="messagesContainer"></div>
+      </section>
+
+      <div class="composer-stage">
+        <div class="composer-box" id="composerBox">
+          <div class="attachments-bar" id="attachmentsBar"></div>
+
+          <textarea
+            id="promptInput"
+            rows="1"
+            placeholder="message…"
+            autocomplete="off"
+          ></textarea>
+
+          <div class="composer-footer">
+            <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/gif,.md,.txt,.conf,.ini,.json,.yaml,.yml,.toml,.py,.cpp,.c,.h,.ino,.sh,.lua,.js,.ts,.css,.html" multiple hidden />
+            <button class="attach-btn" id="attachBtn" type="button" title="attach files">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+            <div class="send-group">
+              <button type="button" class="model-pill-btn" id="thinkBtn" title="thinking level">think: low</button>
+              <div class="model-picker-wrap" id="modelPickerWrap">
+                <div class="model-dropdown hidden" id="modelDropdown"></div>
+                <button type="button" class="model-pill-btn" id="modelPickerBtn">
+                  <span id="modelNameDisplay">no key</span>
+                </button>
+              </div>
+
+              <button class="send-btn" id="sendBtn" type="button" title="send">
+                <svg id="sendIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <line x1="12" y1="19" x2="12" y2="5"></line>
+                  <polyline points="5 12 12 5 19 12"></polyline>
+                </svg>
+                <svg id="stopIcon" class="hidden" width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="5" y="5" width="14" height="14"></rect>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <aside class="code-panel" id="artifactPanel" aria-hidden="true">
+      <div class="code-panel-inner">
+        <div class="code-panel-header">
+          <span class="code-panel-title" id="artifactTitle">code</span>
+          <div class="row">
+            <button type="button" class="icon-btn" id="artifactCopyBtn" title="copy">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+            <button type="button" class="icon-btn" id="artifactDownloadBtn" title="download">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"></path>
+              </svg>
+            </button>
+            <button type="button" class="icon-btn" id="closeArtifactBtn" title="close">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M6 6l12 12M18 6 6 18"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <pre class="code-panel-view" id="artifactCodeView"><code id="artifactCodeContent"></code></pre>
+      </div>
+    </aside>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" aria-hidden="true">
+    <div class="settings-dialog" role="dialog" aria-modal="true">
+      <div class="settings-header">
+        <span>settings</span>
+        <button class="icon-btn" id="closeSettingsBtn" type="button">×</button>
+      </div>
+
+      <div class="settings-body">
+        <span class="setting-label" id="apiKeysLabel">api keys (0/99)</span>
+        <div class="key-input-row" id="keyInputRow">
+          <input
+            type="text"
+            class="setting-input"
+            id="newApiKeyInput"
+            placeholder="..."
+            autocomplete="off"
+          />
+          <button type="button" class="key-plus-btn" id="addApiKeyBtn" title="add key">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="saved-keys-list" id="savedKeysList"></div>
+
+        <span class="setting-label" id="rulesLabel">rules</span>
+        <textarea
+          id="rulesEditor"
+          rows="6"
+          placeholder="system rules..."
+        ></textarea>
+      </div>
+
+      <div class="settings-footer">
+        <button type="button" class="btn-secondary" id="cancelSettingsBtn">cancel</button>
+        <button type="button" class="btn-primary" id="saveSettingsBtn">save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox hidden" id="lightbox">
+    <div class="lightbox-bar">
+      <a class="panel-btn" id="lightboxSave" title="download" aria-label="download">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"></path>
+        </svg>
+      </a>
+      <button class="panel-btn" type="button" data-act="close" title="close" aria-label="close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+    <button class="lightbox-nav prev" type="button" data-act="prev">‹</button>
+    <img id="lightboxImg" alt="" />
+    <button class="lightbox-nav next" type="button" data-act="next">›</button>
+  </div>
+
+  <script src="vendor/marked.min.js" defer></script>
+  <script src="vendor/highlight.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
