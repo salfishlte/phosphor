@@ -132,6 +132,15 @@ function detectProvider(apiKey, customBaseUrl = '') {
       defaultModel: 'google/gemma-4-31b-it:free',
     };
   }
+  if (apiKey.startsWith('nvapi-')) {
+    return {
+      kind: 'openai',
+      label: 'nvidia',
+      url: 'https://integrate.api.nvidia.com/v1/chat/completions',
+      modelsUrl: 'https://integrate.api.nvidia.com/v1/models',
+      defaultModel: 'qwen/qwen3.5-397b-a17b',
+    };
+  }
   if (apiKey.startsWith('gsk_')) {
     return {
       kind: 'openai',
