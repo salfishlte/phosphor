@@ -73,7 +73,10 @@ function isAllowedModel(id, providerKind = '') {
 function normalizeBaseUrl(rawUrl) {
   const trimmed = String(rawUrl || '').trim().replace(/\/+$/, '');
   if (!trimmed) return '';
-  return /^https?:\/\//i.test(trimmed) ? trimmed : `http://${trimmed}`;
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  // only a local server may default to unencrypted http
+  const isLocal = /^(localhost|127\.0\.0\.1)(:|\/|$)/i.test(trimmed);
+  return `${isLocal ? 'http' : 'https'}://${trimmed}`;
 }
 
 function parseKeyInput(raw) {
